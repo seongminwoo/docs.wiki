@@ -1,14 +1,14 @@
-= 개요
+# 개요
 
 http://microservices.io/[Chris Richardson]이 포스팅하고 있는(총 7개 예정) "a 7-part series about designing, building, and deploying microservices." 시리즈 글들을 요약해본다.
 
-= 1. Introduction to Microservices
+# 1. Introduction to Microservices
 원본 글 : https://www.nginx.com/blog/introduction-to-microservices/
 
-== Building Monolithic Applications
+## Building Monolithic Applications
 packaging and deploying 개발, 테스트, 배포가 쉽다.
 
-== Marching Towards Monolithic Hell
+## Marching Towards Monolithic Hell
 애플리케이션이 성공해서 거대해진다면 아래와 같은 문제점이 발생한다.
 
 * 생산성 - 수천개의 jars와 수백만 라인의 코드로 이루어진 beast 애플리케이션. Monolithic Hell. 개발조직의 고통의 시작, 배포시간도 오래걸림(수십분). 시간날림. CI에 역행. 간단한 기능 추가에도 오래걸리는 배포 및 테스트로 인한 생산성 저하. agile개발과 빠른 delivery의 어려움.
@@ -17,7 +17,7 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 * adopt new tech speed - 새로운 언어, 프레임워크 기술 적용이 극도로 어려움.
 * hiring - 오래되고 비생산적인 기술 사용. 능력있는 인재 채용이 어려움.
 
-== Microservices – Tackling the Complexity
+## Microservices – Tackling the Complexity
 * Amazon, eBay, Netflix 등은 위 문제를 MSA 패턴을 도입해서 해결함.
 * 각 microservice는 mini application이라고 보면됨.
 * MSA 패턴은 Sacle Cube에서 Y축, 즉 different things를 분리해서 scale을 높이는 개념.
@@ -27,7 +27,7 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 ** ESB vs APIGATEWAY
 ** heavy vs simple, lightweight
 
-== The Benefits of Microservices
+## The Benefits of Microservices
 * 분리된 각 서비스는 개발이 빠르고 유지보수 및 이해하기 쉽다.
 ** decompose complexity. 알고리즘으로 치면 divide and conquor 느낌. 분리된 서비스를 연결하는 RPC or message-driven API가 중요해짐.
 * 각 서비스에 집중하는  팀 구성 가능
@@ -37,7 +37,7 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 * 확장
 ** 서비스 별로 독립적으로 확장 가능하고, 리소스 요구사항에 최적화된 장비 선택이 가능하다.
 
-== The Drawbacks of Microservices
+## The Drawbacks of Microservices
 은탄환은 없다.
 
 * distributed system. 
@@ -51,33 +51,33 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 ** Hailo : 160, Netflix : 600 different services, 수많은 서비스 배포하려면 service discovery, 배포 자동화 도구들 필요. ex) PaaS 서비스 이용 or 직접 구축(Mesos나 Kubernetes 이용.)
 
 
-= 2. Building Microservices: Using an API Gateway
+# 2. Building Microservices: Using an API Gateway
 원본 글 : https://www.nginx.com/blog/building-microservices-using-an-api-gateway/
 
-== Introduction
+## Introduction
 * 클라이언트가 접근하는 endpoint가 Monolithic 구조에서는 하나였다면 MSA 구조에서는 여러개 존재한다.
 
-== Direct Client-to-Microservice Communication
+## Direct Client-to-Microservice Communication
 클라이언트가 접근하는 endpoint가 Monolithic 구조에서는 하나였다면, MSA 구조에서는 여러개 존재하고 아래와 같은 단점들로 인해 직접 호출하지 않는게 일반적인다.
 
 * public internet, mobile network에서 많은 요청은 비효율적.
 * 클라이언트 코드가 복잡해지고 리팩토링이 어려움.
 * microservices 에서 Thrift binary RPC, AMQP messaging protocol을 사용할 경우. 둘다 browser, 방화벽에 친화적이지 않고 내부 네트워크에서의 사용에 적합. 방확벽 밖에서는 HTTP나 WebSocket 프로토콜이 적합.
 
-== Using an API Gateway
+## Using an API Gateway
 * single entry point. OOP에서 Facade 패턴과 유사.
 * 내부 시스템 아키텍쳐를 캡슐화해서 클라이언트에 적합한 API를제공.
 * request routing, composition, and protocol translation. authentication, monitoring, load balancing, caching, request shaping and management, and static response handling.
 * Netflix API Gateway. 수십억 요청 처리.
 
-== Benefits and Drawbacks of an API Gateway
-=== Benefits
+## Benefits and Drawbacks of an API Gateway
+### Benefits
 * single endpoint. simple 코드. 클라이언트와 서버사이의 round trip 횟수 감소.
 
-=== Drawbacks
+### Drawbacks
 * 관리 포인트. API Gateway가 개발 병목이 될 수 있다. API 탑재 프로세스(update)가 가능하면 가벼워야 한다.
 
-== Implementing an API Gateway
+## Implementing an API Gateway
 아래 디자인 이슈 고려가 필요하다.
 
 * Performance and Scalability
@@ -95,13 +95,13 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 ** 백엔드 서비스가 실패 하더라도 (잘 바뀌지 않는 데이터라면)캐시 데이터 or 디폴트 데이터로 실패 처리 가능. cf) Netflix Hystrix
 
 
-= 3. Building Microservices: Inter-Process Communication in a Microservices Architecture
+# 3. Building Microservices: Inter-Process Communication in a Microservices Architecture
 원본 글 : https://www.nginx.com/blog/building-microservices-inter-process-communication/
 
-== Introduction
+## Introduction
 language method call VS IPC(inter-process communication)
 
-== Interaction Styles
+## Interaction Styles
 * One-to-one – Each client request is processed by exactly one service instance.
 * One-to-many – Each request is processed by multiple service instances.
 * Synchronous – The client expects a timely response from the service and might even block while it waits.
@@ -115,18 +115,18 @@ MSA 각 서비스 컴퍼넌트들은 아래 다양한 IPC 방식의 조합을 �
 |=======
 ex) taxi-hailing(우버) app.
 
-== Defining APIs
+## Defining APIs
 * contract between the service and its clients.
 * http://www.programmableweb.com/news/how-to-design-great-apis-api-first-design-and-raml/how-to/2015/07/10[API-first approach]
 * IPC 메커니즘에 의존. ex) HTTP : URL, request and response formats.
 
-== Evolving APIs
+## Evolving APIs
 * https://en.wikipedia.org/wiki/Robustness_principle[Robustness principle].
  - The service provides default values for the missing request attributes and the clients ignore any extra response attributes.
 * API 변경이 쉬운 IPC 메커니즘 및 메시지 포맷 사용. 
 * API의 대격변에 대비해서 versioning 하는게 좋음.
 
-== Handling Partial Failure
+## Handling Partial Failure
 * https://github.com/Netflix/Hystrix[Netflix Hystrix]
 * http://techblog.netflix.com/2012/02/fault-tolerance-in-high-volume.html[described by Netflix]
 ** Network timeouts – Never block indefinitely.
@@ -134,74 +134,74 @@ ex) taxi-hailing(우버) app.
 ** Circuit breaker pattern.
 ** Provide fallbacks.
 
-== IPC Technologies
-=== Asynchronous, Message-Based Communication
+## IPC Technologies
+### Asynchronous, Message-Based Communication
 RabbitMQ, Apache Kafka,Apache ActiveMQ, and NSQ.
 
-==== messaging advantages 
+#### messaging advantages 
 * Decouples the client from the service – The client is completely unaware of the service instances.
 * Message buffering – a message broker queues up the messages written to a channel until they can be processed by the consumer.
 * Flexible client-service interactions – Messaging supports all of the interaction styles described earlier.
 * Explicit inter-process communication.
 
-==== messaging downsides
+#### messaging downsides
 * Additional operational complexity.
 * Complexity of implementing request/response-based interaction – The client uses the correlation ID to match the response with the request.
 
-=== Synchronous, Request/Response IPC
-==== HTTP REST
+### Synchronous, Request/Response IPC
+#### HTTP REST
 http://martinfowler.com/articles/richardsonMaturityModel.html[4단계의 REST 모델, maturity model for REST.]
 IDL tools : RAML and Swagger.
 
-===== benefits
+##### benefits
 * HTTP is simple and familiar.
 * You can test an HTTP API from within a browser using an extension such as Postman or from the command line using curl (assuming JSON or some other text format is used).
 * It directly supports request/response-style communication.
 * HTTP is, of course, firewall-friendly.
 * It doesn’t require an intermediate broker, which simplifies the system’s architecture.
 
-===== drawbacks
+##### drawbacks
 * It only directly supports the request/response style of interaction. You can use HTTP for notifications but the server must always send an HTTP response.
 * Because the client and service communicate directly (without an intermediary to buffer messages), they must both be running for the duration of the exchange.
 * The client must know the location (i.e., the URL) of each service instance. As described in the previous article about the API gateway, this is a non-trivial problem in a modern application. Clients must use a service discovery mechanism to locate service instances.
 
-==== Thrift
+#### Thrift
 * a framework for writing cross-language RPCclients and servers.
 * Thrift provides a C-style IDL for defining your APIs. You use the Thrift compiler to generate client-side stubs and server-side skeletons. The compiler generates code for a variety of languages including C++, Java, Python, PHP, Ruby, Erlang, and Node.js.
 * supports JSON, binary, and compact binary message formats. transport protocols including raw TCP and HTTP.
 
-=== Message Formats
+### Message Formats
 * JSON and XML text message formats VS binary format.
 * http://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html[comparison of Thrift, Protocol Buffers, and Avro.]
 
-= 4. Service Discovery in a Microservices Architecture
+# 4. Service Discovery in a Microservices Architecture
 원본 글 : https://www.nginx.com/blog/service-discovery-in-a-microservices-architecture/
 
-== Why Use Service Discovery?
+## Why Use Service Discovery?
 
-=== The Client-Side Discovery Pattern
+### The Client-Side Discovery Pattern
 Netflix OSS( Netflix Eureka,  Netflix Ribbon)
 
-==== benefits
+#### benefits
 client knows about the available services instances, it can make intelligent, application-specific load-balancing decisions such as using hashing consistently.
 
-==== drawbacks
+#### drawbacks
 couples the client with the service registry.  You must implement client-side service discovery logic for each programming language and framework used by your service clients.
 
-=== The Server-Side Discovery Pattern
+### The Server-Side Discovery Pattern
 AWS Elastic Load Balancer (ELB)
 * load balance external traffic from the Internet.
 * internal to a virtual private cloud (VPC)
 NGINX(with Consul, Consul Template)
 Kubernetes, Marathon proxy
 
-==== benefits
+#### benefits
 details of discovery are abstracted away from the client
 
-==== drawbacks
+#### drawbacks
 highly available system component that need to set up and manage .
 
-== The Service Registry
+## The Service Registry
 a database containing the network locations of service instances.
 
 * Netflix Eureka
@@ -211,22 +211,22 @@ a database containing the network locations of service instances.
 
 Kubernetes, Marathon, and AWS do not have an explicit service registry. Instead, the service registry is just a built-in part of the infrastructure.
 
-== Service Registration Options
-=== The Self-Registration Pattern
+## Service Registration Options
+### The Self-Registration Pattern
 Netflix OSS Eureka client. Spring Cloud project.(@EnableEurekaClient annotation)
 
-==== benefits
+#### benefits
 relatively simple and doesn’t require any other system components.
 
-==== drawbacks
+#### drawbacks
 couples the service instances to the service registry. You must implement the registration code in each programming language and framework used by your services.
 
-=== The Third-Party Registration Pattern
+### The Third-Party Registration Pattern
 Registrator - etcd or Consul with docker
 NetflixOSS Prana - Netflix Eureka.
 
-==== benefits
+#### benefits
 services are decoupled from the service registry. You don’t need to implement service-registration logic for each programming language and framework used by your developers.
 
-==== drawback
+#### drawback
 it is yet another highly available system component that you need to set up and manage.
