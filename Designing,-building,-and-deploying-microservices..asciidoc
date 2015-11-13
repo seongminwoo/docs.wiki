@@ -124,14 +124,14 @@ ex) taxi-hailing(우버) app.
 * IPC 메커니즘에 의존. ex) HTTP : URL, request and response formats.
 
 == Evolving APIs
-* Robustness principle[https://en.wikipedia.org/wiki/Robustness_principle].
+* https://en.wikipedia.org/wiki/Robustness_principle[Robustness principle].
  - The service provides default values for the missing request attributes and the clients ignore any extra response attributes.
 * API 변경이 쉬운 IPC 메커니즘 및 메시지 포맷 사용. 
 * API의 대격변에 대비해서 versioning 하는게 좋음.
 
 == Handling Partial Failure
-* Netflix Hystrix[https://github.com/Netflix/Hystrix]
-* described by Netflix[http://techblog.netflix.com/2012/02/fault-tolerance-in-high-volume.html]
+* https://github.com/Netflix/Hystrix[Netflix Hystrix]
+* http://techblog.netflix.com/2012/02/fault-tolerance-in-high-volume.html[described by Netflix]
 ** Network timeouts – Never block indefinitely and always use timeouts when waiting for a response. Using timeouts ensures that resources are never tied up indefinitely.
 ** Limiting the number of outstanding requests – Impose an upper bound on the number of outstanding requests that a client can have with a particular service. If the limit has been reached, it is probably pointless to make additional requests, and those attempts need to fail immediately.
 ** Circuit breaker pattern – Track the number of successful and failed requests. If the error rate exceeds a configured threshold, trip the circuit breaker so that further attempts fail immediately. If a large number of requests are failing, that suggests the service is unavailable and that sending requests is pointless. After a timeout period, the client should try again and, if successful, close the circuit breaker.
