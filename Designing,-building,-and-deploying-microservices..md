@@ -1,6 +1,6 @@
 # 개요
 
-[http://microservices.io/](Chris Richardson)이 포스팅하고 있는(총 7개 예정) "a 7-part series about designing, building, and deploying microservices." 시리즈 글들을 요약해본다.
+[Chris Richardson](http://microservices.io/)이 포스팅하고 있는(총 7개 예정) "a 7-part series about designing, building, and deploying microservices." 시리즈 글들을 요약해본다.
 
 # 1. Introduction to Microservices
 원본 글 : https://www.nginx.com/blog/introduction-to-microservices/
@@ -121,14 +121,14 @@ ex) taxi-hailing(우버) app.
 * IPC 메커니즘에 의존. ex) HTTP : URL, request and response formats.
 
 ## Evolving APIs
-* [https://en.wikipedia.org/wiki/Robustness_principle](Robustness principle.)
+* [Robustness principle.](https://en.wikipedia.org/wiki/Robustness_principle)
  - The service provides default values for the missing request attributes and the clients ignore any extra response attributes.
 * API 변경이 쉬운 IPC 메커니즘 및 메시지 포맷 사용. 
 * API의 대격변에 대비해서 versioning 하는게 좋음.
 
 ## Handling Partial Failure
-* [https://github.com/Netflix/Hystrix](Netflix Hystrix)
-* [http://techblog.netflix.com/2012/02/fault-tolerance-in-high-volume.html](described by Netflix)
+* [Netflix Hystrix](https://github.com/Netflix/Hystrix)
+* [described by Netflix](http://techblog.netflix.com/2012/02/fault-tolerance-in-high-volume.html)
 ** Network timeouts – Never block indefinitely.
 ** Limiting the number of outstanding requests – Throttling.
 ** Circuit breaker pattern.
@@ -150,7 +150,7 @@ RabbitMQ, Apache Kafka,Apache ActiveMQ, and NSQ.
 
 ### Synchronous, Request/Response IPC
 #### HTTP REST
-[http://martinfowler.com/articles/richardsonMaturityModel.html](4단계의 REST 모델, maturity model for REST.)
+[4단계의 REST 모델, maturity model for REST.](http://martinfowler.com/articles/richardsonMaturityModel.html)
 IDL tools : RAML and Swagger.
 
 ##### benefits
@@ -172,7 +172,7 @@ IDL tools : RAML and Swagger.
 
 ### Message Formats
 * JSON and XML text message formats VS binary format.
-* [http://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html](comparison of Thrift, Protocol Buffers, and Avro.)
+* [comparison of Thrift, Protocol Buffers, and Avro.](http://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html)
 
 # 4. Service Discovery in a Microservices Architecture
 원본 글 : https://www.nginx.com/blog/service-discovery-in-a-microservices-architecture/
