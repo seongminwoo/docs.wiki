@@ -174,3 +174,60 @@ transport protocols including raw TCP and HTTP.
 === Message Formats
 * JSON and XML text message formats VS binary format.
 * http://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html[comparison of Thrift, Protocol Buffers, and Avro.]
+
+= 4. Service Discovery in a Microservices Architecture
+원본 글 : https://www.nginx.com/blog/service-discovery-in-a-microservices-architecture/
+
+== Why Use Service Discovery?
+
+=== The Client-Side Discovery Pattern
+* Netflix OSS( Netflix Eureka,  Netflix Ribbon)
+
+==== benefits
+client knows about the available services instances, it can make intelligent, application-specific load-balancing decisions such as using hashing consistently.
+
+==== drawbacks
+couples the client with the service registry.  You must implement client-side service discovery logic for each programming language and framework used by your service clients.
+
+=== The Server-Side Discovery Pattern
+* AWS Elastic Load Balancer (ELB)
+** load balance external traffic from the Internet.
+** internal to a virtual private cloud (VPC)
+* NGINX(with Consul, Consul Template)
+* Kubernetes, Marathon proxy
+
+==== benefits
+details of discovery are abstracted away from the client
+
+==== drawbacks
+highly available system component that need to set up and manage .
+
+== The Service Registry
+a database containing the network locations of service instances.
+
+* Netflix Eureka
+* etcd – A highly available, distributed, consistent, key-value store that is used for shared configuration and service discovery. Two notable projects that use etcd are Kubernetes and Cloud Foundry.
+* consul – A tool for discovering and configuring services. It provides an API that allows clients to register and discover services. Consul can perform health checks to determine service availability.
+* Apache Zookeeper – A widely used, high-performance coordination service for distributed applications. Apache Zookeeper was originally a subproject of Hadoop but is now a top-level project.
+
+Kubernetes, Marathon, and AWS do not have an explicit service registry. Instead, the service registry is just a built-in part of the infrastructure.
+
+== Service Registration Options
+=== The Self-Registration Pattern
+Netflix OSS Eureka client. Spring Cloud project.(@EnableEurekaClient annotation)
+
+==== benefits
+relatively simple and doesn’t require any other system components.
+
+==== drawbacks
+couples the service instances to the service registry. You must implement the registration code in each programming language and framework used by your services.
+
+=== The Third-Party Registration Pattern
+Registrator - etcd or Consul with docker
+NetflixOSS Prana - Netflix Eureka.
+
+==== benefits
+services are decoupled from the service registry. You don’t need to implement service-registration logic for each programming language and framework used by your developers.
+
+==== drawback
+it is yet another highly available system component that you need to set up and manage.
