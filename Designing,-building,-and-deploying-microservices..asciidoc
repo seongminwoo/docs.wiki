@@ -78,19 +78,18 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 * 관리 포인트. API Gateway가 개발 병목이 될 수 있다. API 탑재 프로세스(update)가 가능하면 가벼워야 한다.
 
 == Implementing an API Gateway
-아래 디자인 이슈 고려가 필요핟.
+아래 디자인 이슈 고려가 필요하다.
 
 * Performance and Scalability
-** It makes sense, therefore, to build the API Gateway on a platform that supports asynchronous, non-blocking I/O. There are a variety of different technologies that can be used to implement a scalable API Gateway. On the JVM you can use one of the NIO-based frameworks such Netty, Vertx, Spring Reactor, or JBoss Undertow. One popular non-JVM option is Node.js, which is a platform built on Chrome’s JavaScript engine. Another option is to use NGINX Plus. NGINX Plus offers a mature, scalable, high-performance web server and reverse proxy that is easily deployed, configured, and programmed. NGINX Plus can manage authentication, access control, load balancing requests, caching responses, and provides application-aware health checks and monitoring.
-
+** 성능을 위해 API Gateway는 비동기, 논블로킹 I/O를 지원하는 플랫폼으로 개발 필요. ex) JAVA : Netty, Vertx, Spring Reactor, or JBoss Undertow, Node.js, NGINX
 * Using a Reactive Programming Model
-** Using a reactive approach will enable you to write simple yet efficient API Gateway code.
+** simple yet efficient API Gateway code.
 
 * Service Invocation
-** API Gateway will need to support a variety of communication mechanisms.  two styles of inter-process communication.  asynchronous, messaging-based mechanism. JMS or AMQP, Zeromq.  synchronous mechanism such as HTTP or Thrift.
+** 다양한 통신 메커니즘 제공. ex) asynchronous, messaging-based mechanism. JMS or AMQP, Zeromq. synchronous mechanism such as HTTP or Thrift.
 
 * Service Discovery
-** Application services have dynamically assigned locations. Also, the set of instances of a service changes dynamically because of autoscaling and upgrades. Consequently, the API Gateway, like any other service client in the system, needs to use the system’s service discovery mechanism: either Server-Side Discovery orClient-Side Discovery.
+** autoscaling and upgrades 지원으로 service가 dynamic하게 주소가 바뀌는 환경에서 필수. Server-Side Discovery or Client-Side Discovery.
 
 * Handling Partial Failures
-** mask failures in the back-end services by returning cached or default data.  API Gateway could return cached pricing data if the pricing service is unavailable. cf)  Netflix Hystrix
+** 백엔드 서비스가 실패 하더라도 (잘 바뀌지 않는 데이터라면)캐시 데이터 or 디폴트 데이터로 실패 처리 가능. cf) Netflix Hystrix
