@@ -4,7 +4,6 @@ Chris Richardson이 포스팅하고 있는(총 7개 예정) "a 7-part series abo
 
 1. Introduction to Microservices
 원본 글 : https://www.nginx.com/blog/introduction-to-microservices/
-image::https://www.nginx.com/wp-content/uploads/2015/05/Graph-01-e1431978090737.png[taxi-hailing]
 
 1) Building Monolithic Applications
 packaging and deploying 개발, 테스트, 배포가 쉽다.
