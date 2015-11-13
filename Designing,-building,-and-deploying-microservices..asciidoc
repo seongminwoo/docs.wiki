@@ -1,15 +1,22 @@
-=개요
+= 개요
 
 Chris Richardson이 포스팅하고 있는(총 7개 예정) "a 7-part series about designing, building, and deploying microservices." 시리즈 글들을 요약해본다.
 
-1. Introduction to Microservices
+= 1. Introduction to Microservices
 원본 글 : https://www.nginx.com/blog/introduction-to-microservices/
 
-1) Building Monolithic Applications
+== Building Monolithic Applications
 packaging and deploying 개발, 테스트, 배포가 쉽다.
 
-2) Marching Towards Monolithic Hell
-3) Microservices – Tackling the Complexity
+== Marching Towards Monolithic Hell
+애플리케이션이 성공해서 거대해진다면 아래와 같은 문제점이 발생한다.
+* 생산성 - 수천개의 jars와 수백만 라인의 코드로 이루어진 beast 애플리케이션. Monolithic Hell. 개발조직의 고통의 시작, 배포시간도 오래걸림(수십분). 시간날림. CI에 역행. 간단한 기능 추가에도 오래걸리는 배포 및 테스트로 인한 생산성 저하. agile개발과 빠른 delivery의 어려움.
+* scale - CPU-intensive한 모듈과 in-memory 모듈이 함께 사용되는 경우처럼 리소스 요구사항이 상충될 때 확장성에 제약.
+* reliability - 앱이 하나의 프로세스로 돌기 때문에 한 모듈의 버그가 전면 장애로 이어짐.
+* adopt new tech speed - 새로운 언어, 프레임워크 기술 적용이 극도로 어려움.
+* hiring - 오래되고 비생산적인 기술 사용. 능력있는 인재 채용이 어려움.
+
+== Microservices – Tackling the Complexity
 
 
 
