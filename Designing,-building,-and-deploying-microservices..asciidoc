@@ -44,10 +44,10 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 ** 서비스 호출의 복잡도. 부분실패 핸들링 처리의 어려움.
 * partitioned database architecture
 ** db distributed transactions. NoSQL, messaging brokers. eventual consistency.
-* testing
-* changes that span multiple services.
+* 테스트
+* 한 서비스의 변경이 여러 서비스에 영향을 줌.
 ** A -> B -> C depenency.
-* deploy
+* 배포
 ** Hailo : 160, Netflix : 600 different services, 수많은 서비스 배포하려면 service discovery, 배포 자동화 도구들 필요. ex) PaaS 서비스 이용 or 직접 구축(Mesos나 Kubernetes 이용.)
 
 
