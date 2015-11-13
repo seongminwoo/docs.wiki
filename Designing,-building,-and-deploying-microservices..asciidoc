@@ -129,24 +129,24 @@ ex) taxi-hailing(우버) app.
 == Handling Partial Failure
 * https://github.com/Netflix/Hystrix[Netflix Hystrix]
 * http://techblog.netflix.com/2012/02/fault-tolerance-in-high-volume.html[described by Netflix]
-** Network timeouts – Never block indefinitely and always use timeouts when waiting for a response. Using timeouts ensures that resources are never tied up indefinitely.
-** Limiting the number of outstanding requests – Impose an upper bound on the number of outstanding requests that a client can have with a particular service. If the limit has been reached, it is probably pointless to make additional requests, and those attempts need to fail immediately.
-** Circuit breaker pattern – Track the number of successful and failed requests. If the error rate exceeds a configured threshold, trip the circuit breaker so that further attempts fail immediately. If a large number of requests are failing, that suggests the service is unavailable and that sending requests is pointless. After a timeout period, the client should try again and, if successful, close the circuit breaker.
-** Provide fallbacks – Perform fallback logic when a request fails. For example, return cached data or a default value such as empty set of recommendations.
+** Network timeouts – Never block indefinitely.
+** Limiting the number of outstanding requests – Throttling.
+** Circuit breaker pattern.
+** Provide fallbacks.
 
 == IPC Technologies
 === Asynchronous, Message-Based Communication
 RabbitMQ, Apache Kafka,Apache ActiveMQ, and NSQ.
 
 ==== messaging advantages 
-* Decouples the client from the service – A client makes a request simply by sending a message to the appropriate channel. The client is completely unaware of the service instances. It does not need to use a discovery mechanism to determine the location of a service instance.
-* Message buffering – With a synchronous request/response protocol, such as a HTTP, both the client and service must be available for the duration of the exchange. In contrast, a message broker queues up the messages written to a channel until they can be processed by the consumer. This means, for example, that an online store can accept orders from customers even when the order fulfillment system is slow or unavailable. The order messages simply queue up.
+* Decouples the client from the service – The client is completely unaware of the service instances.
+* Message buffering – a message broker queues up the messages written to a channel until they can be processed by the consumer.
 * Flexible client-service interactions – Messaging supports all of the interaction styles described earlier.
-* Explicit inter-process communication – RPC-based mechanisms attempt to make invoking a remote service look the same as calling a local service. However, because of the laws of physics and the possibility of partial failure, they are in fact quite different. Messaging makes these differences very explicit so developers are not lulled into a false sense of security.
+* Explicit inter-process communication.
 
 ==== messaging downsides
-* Additional operational complexity – The messaging system is yet another system component that must be installed, configured, and operated. It’s essential that the message broker be highly available, otherwise system reliability is impacted.
-* Complexity of implementing request/response-based interaction – Request/response-style interaction requires some work to implement. Each request message must contain a reply channel identifier and a correlation identifier. The service writes a response message containing the correlation ID to the reply channel. The client uses the correlation ID to match the response with the request. It is often easier to use an IPC mechanism that directly supports request/response.
+* Additional operational complexity.
+* Complexity of implementing request/response-based interaction – The client uses the correlation ID to match the response with the request.
 
 === Synchronous, Request/Response IPC
 ==== HTTP REST
@@ -168,8 +168,7 @@ IDL tools : RAML and Swagger.
 ==== Thrift
 * a framework for writing cross-language RPCclients and servers.
 * Thrift provides a C-style IDL for defining your APIs. You use the Thrift compiler to generate client-side stubs and server-side skeletons. The compiler generates code for a variety of languages including C++, Java, Python, PHP, Ruby, Erlang, and Node.js.
-* supports JSON, binary, and compact binary message formats.
-transport protocols including raw TCP and HTTP.
+* supports JSON, binary, and compact binary message formats. transport protocols including raw TCP and HTTP.
 
 === Message Formats
 * JSON and XML text message formats VS binary format.
@@ -206,9 +205,9 @@ highly available system component that need to set up and manage .
 a database containing the network locations of service instances.
 
 * Netflix Eureka
-* etcd – A highly available, distributed, consistent, key-value store that is used for shared configuration and service discovery. Two notable projects that use etcd are Kubernetes and Cloud Foundry.
-* consul – A tool for discovering and configuring services. It provides an API that allows clients to register and discover services. Consul can perform health checks to determine service availability.
-* Apache Zookeeper – A widely used, high-performance coordination service for distributed applications. Apache Zookeeper was originally a subproject of Hadoop but is now a top-level project.
+* etcd
+* consul
+* Apache Zookeeper
 
 Kubernetes, Marathon, and AWS do not have an explicit service registry. Instead, the service registry is just a built-in part of the infrastructure.
 
