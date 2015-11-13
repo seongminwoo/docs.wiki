@@ -117,7 +117,7 @@ ex) taxi-hailing(우버) app.
 
 ## Defining APIs
 * contract between the service and its clients.
-* http://www.programmableweb.com/news/how-to-design-great-apis-api-first-design-and-raml/how-to/2015/07/10[API-first approach]
+* [API-first approach](http://www.programmableweb.com/news/how-to-design-great-apis-api-first-design-and-raml/how-to/2015/07/10)
 * IPC 메커니즘에 의존. ex) HTTP : URL, request and response formats.
 
 ## Evolving APIs
@@ -127,8 +127,8 @@ ex) taxi-hailing(우버) app.
 * API의 대격변에 대비해서 versioning 하는게 좋음.
 
 ## Handling Partial Failure
-* https://github.com/Netflix/Hystrix[Netflix Hystrix]
-* http://techblog.netflix.com/2012/02/fault-tolerance-in-high-volume.html[described by Netflix]
+* [https://github.com/Netflix/Hystrix](Netflix Hystrix)
+* [http://techblog.netflix.com/2012/02/fault-tolerance-in-high-volume.html](described by Netflix)
 ** Network timeouts – Never block indefinitely.
 ** Limiting the number of outstanding requests – Throttling.
 ** Circuit breaker pattern.
@@ -150,7 +150,7 @@ RabbitMQ, Apache Kafka,Apache ActiveMQ, and NSQ.
 
 ### Synchronous, Request/Response IPC
 #### HTTP REST
-http://martinfowler.com/articles/richardsonMaturityModel.html[4단계의 REST 모델, maturity model for REST.]
+[http://martinfowler.com/articles/richardsonMaturityModel.html](4단계의 REST 모델, maturity model for REST.)
 IDL tools : RAML and Swagger.
 
 ##### benefits
@@ -172,7 +172,7 @@ IDL tools : RAML and Swagger.
 
 ### Message Formats
 * JSON and XML text message formats VS binary format.
-* http://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html[comparison of Thrift, Protocol Buffers, and Avro.]
+* [http://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html](comparison of Thrift, Protocol Buffers, and Avro.)
 
 # 4. Service Discovery in a Microservices Architecture
 원본 글 : https://www.nginx.com/blog/service-discovery-in-a-microservices-architecture/
