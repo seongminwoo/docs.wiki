@@ -26,7 +26,7 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 * MSA 패턴은 Sacle Cube에서 Y축, 즉 different things를 분리해서 scale을 높이는 개념.
 ![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-05-e1431978489626.png)
 
-* database의 경우 microservice간의 data 중복의 단점은 있지만 커플링이 낮아지고 각 서비스에 효율적인 DB 사용이 가능해짐. ex) 위 Driver Management 서비스에서는 Driver의 위치를 찾는데 효율적인 geo-queries를 지원하는 DB사용.
+* database의 경우 microservice간의 data 중복의 단점은 있지만 커플링은 낮추고 각 서비스에 효율적인 DB 사용이 가능해짐. ex) 위 Driver Management 서비스에서는 Driver의 위치를 찾는데 효율적인 geo-queries를 지원하는 DB사용.
 ![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-04-e1431978528901.png)
 
 * MSA VS SOA.
