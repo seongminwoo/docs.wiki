@@ -181,7 +181,7 @@ transport protocols including raw TCP and HTTP.
 == Why Use Service Discovery?
 
 === The Client-Side Discovery Pattern
-* Netflix OSS( Netflix Eureka,  Netflix Ribbon)
+Netflix OSS( Netflix Eureka,  Netflix Ribbon)
 
 ==== benefits
 client knows about the available services instances, it can make intelligent, application-specific load-balancing decisions such as using hashing consistently.
@@ -190,11 +190,11 @@ client knows about the available services instances, it can make intelligent, ap
 couples the client with the service registry.  You must implement client-side service discovery logic for each programming language and framework used by your service clients.
 
 === The Server-Side Discovery Pattern
-* AWS Elastic Load Balancer (ELB)
-** load balance external traffic from the Internet.
-** internal to a virtual private cloud (VPC)
-* NGINX(with Consul, Consul Template)
-* Kubernetes, Marathon proxy
+AWS Elastic Load Balancer (ELB)
+* load balance external traffic from the Internet.
+* internal to a virtual private cloud (VPC)
+NGINX(with Consul, Consul Template)
+Kubernetes, Marathon proxy
 
 ==== benefits
 details of discovery are abstracted away from the client
