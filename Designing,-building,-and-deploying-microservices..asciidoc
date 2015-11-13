@@ -10,6 +10,7 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 
 == Marching Towards Monolithic Hell
 애플리케이션이 성공해서 거대해진다면 아래와 같은 문제점이 발생한다.
+
 * 생산성 - 수천개의 jars와 수백만 라인의 코드로 이루어진 beast 애플리케이션. Monolithic Hell. 개발조직의 고통의 시작, 배포시간도 오래걸림(수십분). 시간날림. CI에 역행. 간단한 기능 추가에도 오래걸리는 배포 및 테스트로 인한 생산성 저하. agile개발과 빠른 delivery의 어려움.
 * scale - CPU-intensive한 모듈과 in-memory 모듈이 함께 사용되는 경우처럼 리소스 요구사항이 상충될 때 확장성에 제약.
 * reliability - 앱이 하나의 프로세스로 돌기 때문에 한 모듈의 버그가 전면 장애로 이어짐.
@@ -17,6 +18,7 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 * hiring - 오래되고 비생산적인 기술 사용. 능력있는 인재 채용이 어려움.
 
 == Microservices – Tackling the Complexity
-
-
-
+* Amazon, eBay, Netflix 등은 위 문제를 MSA 패턴을 도입해서 해결함.
+* 각 microservice는 mini application이라고 보면됨.
+* MSA 패턴은 Sacle Cube에서 Y축, 즉 different things를 분리해서 scale을 높이는 개념.
+* database : microservice간의 data 중복의 단점은 있지만 커플링이 낮아지고 각 서비스에 효율적인 DB 사용이 가능해짐. ex) 위 Driver Management 서비스에서는 Driver의 위치를 찾는데 효율적인 geo-queries를 지원하는 DB사용.
