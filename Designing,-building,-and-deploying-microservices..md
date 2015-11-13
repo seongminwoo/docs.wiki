@@ -26,36 +26,36 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 * MSA 패턴은 Sacle Cube에서 Y축, 즉 different things를 분리해서 scale을 높이는 개념.
 ![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-05-e1431978489626.png)
 
-* database의 경우 microservice간의 data 중복의 단점은 있지만 커플링은 낮추고 각 서비스에 효율적인 DB 사용이 가능해짐. ex) 위 Driver Management 서비스에서는 Driver의 위치를 찾는데 효율적인 geo-queries를 지원하는 DB사용.
+* database의 경우 microservice간의 data 중복의 단점은 있지만 커플링은 낮추고 각 서비스에 효율적인 DB 사용이 가능해짐. ex) Driver Management 서비스는 Driver의 위치를 찾는데 효율적인 geo-queries 지원 DB 사용.
 ![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-04-e1431978528901.png)
 
 * MSA VS SOA.
-** WSDL,SOAP vs REST
-** ESB vs APIGATEWAY
-** heavy vs simple, lightweight
+ * WSDL,SOAP vs REST
+ * ESB vs APIGATEWAY
+ * heavy vs simple, lightweight
 
 ## The Benefits of Microservices
 * 분리된 각 서비스는 개발이 빠르고 유지보수 및 이해하기 쉽다.
-** decompose complexity. 알고리즘으로 치면 divide and conquor 느낌. 분리된 서비스를 연결하는 RPC or message-driven API가 중요해짐.
+ * decompose complexity. 알고리즘으로 치면 divide and conquor 느낌. 분리된 서비스를 연결하는 RPC or message-driven API가 중요해짐.
 * 각 서비스에 집중하는  팀 구성 가능
-** 각 팀에서 자유롭게 기술을 선택할 수 있고 mini 서비스여서 기술 변경이 쉽다.
+ * 각 팀에서 자유롭게 기술을 선택할 수 있고 mini 서비스여서 기술 변경이 쉽다.
 * CI의 현실화
-** 각 서비스가 독립적으로 배포되기 때문에 빠르다.
+ * 각 서비스가 독립적으로 배포되기 때문에 빠르다.
 * 확장
-** 서비스 별로 독립적으로 확장 가능하고, 리소스 요구사항에 최적화된 장비 선택이 가능하다.
+ * 서비스 별로 독립적으로 확장 가능하고, 리소스 요구사항에 최적화된 장비 선택이 가능하다.
 
 ## The Drawbacks of Microservices
 은탄환은 없다.
 
 * distributed system. 
-** 서비스 호출의 복잡도. 부분실패 핸들링 처리의 어려움.
+ * 서비스 호출의 복잡도. 부분실패 핸들링 처리의 어려움.
 * partitioned database architecture
-** db distributed transactions. NoSQL, messaging brokers. eventual consistency.
+ * db distributed transactions. NoSQL, messaging brokers. eventual consistency.
 * 테스트
 * 한 서비스의 변경이 여러 서비스에 영향을 줌.
-** A -> B -> C depenency.
+ * A -> B -> C depenency.
 * 배포
-** Hailo : 160, Netflix : 600 different services, 수많은 서비스 배포하려면 service discovery, 배포 자동화 도구들 필요. ex) PaaS 서비스 이용 or 직접 구축(Mesos나 Kubernetes 이용.)
+ * Hailo : 160, Netflix : 600 different services, 수많은 서비스 배포하려면 service discovery, 배포 자동화 도구들 필요. ex) PaaS 서비스 이용 or 직접 구축(Mesos나 Kubernetes 이용.)
 
 
 # 2. Building Microservices: Using an API Gateway
@@ -91,18 +91,18 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 아래 디자인 이슈 고려가 필요하다.
 
 * Performance and Scalability
-** 성능을 위해 API Gateway는 비동기, 논블로킹 I/O를 지원하는 플랫폼으로 개발 필요. ex) JAVA : Netty, Vertx, Spring Reactor, or JBoss Undertow, Node.js, NGINX
+ * 성능을 위해 API Gateway는 비동기, 논블로킹 I/O를 지원하는 플랫폼으로 개발 필요. ex) JAVA : Netty, Vertx, Spring Reactor, or JBoss Undertow, Node.js, NGINX
 * Using a Reactive Programming Model
-** simple yet efficient API Gateway code.
+ * simple yet efficient API Gateway code.
 
 * Service Invocation
-** 다양한 통신 메커니즘 제공. ex) asynchronous, messaging-based mechanism. JMS or AMQP, Zeromq. synchronous mechanism such as HTTP or Thrift.
+ * 다양한 통신 메커니즘 제공. ex) asynchronous, messaging-based mechanism. JMS or AMQP, Zeromq. synchronous mechanism such as HTTP or Thrift.
 
 * Service Discovery
-** autoscaling and upgrades 지원으로 service가 dynamic하게 주소가 바뀌는 환경에서 필수. Server-Side Discovery or Client-Side Discovery.
+ * autoscaling and upgrades 지원으로 service가 dynamic하게 주소가 바뀌는 환경에서 필수. Server-Side Discovery or Client-Side Discovery.
 
 * Handling Partial Failures
-** 백엔드 서비스가 실패 하더라도 (잘 바뀌지 않는 데이터라면)캐시 데이터 or 디폴트 데이터로 실패 처리 가능. cf) Netflix Hystrix
+ * 백엔드 서비스가 실패 하더라도 (잘 바뀌지 않는 데이터라면)캐시 데이터 or 디폴트 데이터로 실패 처리 가능. cf) Netflix Hystrix
 
 
 # 3. Building Microservices: Inter-Process Communication in a Microservices Architecture
@@ -142,10 +142,10 @@ ex) taxi-hailing(우버) app.
 ![](https://www.nginx.com/wp-content/uploads/2015/07/Richardson-microservices-part3-threads-blocked-1024x383.png)
 * [Netflix Hystrix](https://github.com/Netflix/Hystrix)
 * [described by Netflix](http://techblog.netflix.com/2012/02/fault-tolerance-in-high-volume.html)
-** Network timeouts – Never block indefinitely.
-** Limiting the number of outstanding requests – Throttling.
-** Circuit breaker pattern.
-** Provide fallbacks.
+ * Network timeouts – Never block indefinitely.
+ * Limiting the number of outstanding requests – Throttling.
+ * Circuit breaker pattern.
+ * Provide fallbacks.
 
 ## IPC Technologies
 ### Asynchronous, Message-Based Communication
