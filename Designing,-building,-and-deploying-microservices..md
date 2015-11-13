@@ -1,6 +1,6 @@
 # 개요
 
-http://microservices.io/[Chris Richardson]이 포스팅하고 있는(총 7개 예정) "a 7-part series about designing, building, and deploying microservices." 시리즈 글들을 요약해본다.
+[http://microservices.io/](Chris Richardson)이 포스팅하고 있는(총 7개 예정) "a 7-part series about designing, building, and deploying microservices." 시리즈 글들을 요약해본다.
 
 # 1. Introduction to Microservices
 원본 글 : https://www.nginx.com/blog/introduction-to-microservices/
@@ -121,7 +121,7 @@ ex) taxi-hailing(우버) app.
 * IPC 메커니즘에 의존. ex) HTTP : URL, request and response formats.
 
 ## Evolving APIs
-* https://en.wikipedia.org/wiki/Robustness_principle[Robustness principle].
+* [https://en.wikipedia.org/wiki/Robustness_principle](Robustness principle.)
  - The service provides default values for the missing request attributes and the clients ignore any extra response attributes.
 * API 변경이 쉬운 IPC 메커니즘 및 메시지 포맷 사용. 
 * API의 대격변에 대비해서 versioning 하는게 좋음.
