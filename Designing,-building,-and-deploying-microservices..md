@@ -119,11 +119,12 @@ language method call VS IPC(inter-process communication)
 * Asynchronous – The client doesn’t block while waiting for a response, and the response, if any, isn’t necessarily sent immediately.
 
 MSA 각 서비스 컴퍼넌트들은 아래 다양한 IPC 방식의 조합을 사용하게 된다.
-|=======
-||One-to-One|One-to-Many
-|Synchronous|Request/response|— 
-|Asynchronous|Notification, Request/async response|Publish/subscribe, Publish/async responses	
-|=======
+
+| | One-to-One | One-to-Many |
+| ------------- |:-------------:| -----:|
+| Synchronous | Request/response | — |
+| Asynchronous | Notification, Request/async response | Publish/subscribe, Publish/async responses |
+
 ex) taxi-hailing(우버) app.
 ![](https://www.nginx.com/wp-content/uploads/2015/07/Richardson-microservices-part3-taxi-service-1024x609.png)
 
