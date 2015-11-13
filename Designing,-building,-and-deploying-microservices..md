@@ -7,6 +7,7 @@
 
 ## Building Monolithic Applications
 packaging and deploying 개발, 테스트, 배포가 쉽다.
+![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-01-e1431978090737.png)
 
 ## Marching Towards Monolithic Hell
 애플리케이션이 성공해서 거대해진다면 아래와 같은 문제점이 발생한다.
@@ -20,8 +21,14 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 ## Microservices – Tackling the Complexity
 * Amazon, eBay, Netflix 등은 위 문제를 MSA 패턴을 도입해서 해결함.
 * 각 microservice는 mini application이라고 보면됨.
+![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-031-e1431992337817.png)
+
 * MSA 패턴은 Sacle Cube에서 Y축, 즉 different things를 분리해서 scale을 높이는 개념.
+![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-05-e1431978489626.png)
+
 * database의 경우 microservice간의 data 중복의 단점은 있지만 커플링이 낮아지고 각 서비스에 효율적인 DB 사용이 가능해짐. ex) 위 Driver Management 서비스에서는 Driver의 위치를 찾는데 효율적인 geo-queries를 지원하는 DB사용.
+![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-04-e1431978528901.png)
+
 * MSA VS SOA.
 ** WSDL,SOAP vs REST
 ** ESB vs APIGATEWAY
@@ -56,6 +63,8 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 
 ## Introduction
 * 클라이언트가 접근하는 endpoint가 Monolithic 구조에서는 하나였다면 MSA 구조에서는 여러개 존재한다.
+![](https://www.nginx.com/wp-content/uploads/2015/06/Amazonapp.png)
+![](https://www.nginx.com/wp-content/uploads/2015/06/Graph-08.png)
 
 ## Direct Client-to-Microservice Communication
 클라이언트가 접근하는 endpoint가 Monolithic 구조에서는 하나였다면, MSA 구조에서는 여러개 존재하고 아래와 같은 단점들로 인해 직접 호출하지 않는게 일반적인다.
@@ -69,6 +78,7 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 * 내부 시스템 아키텍쳐를 캡슐화해서 클라이언트에 적합한 API를제공.
 * request routing, composition, and protocol translation. authentication, monitoring, load balancing, caching, request shaping and management, and static response handling.
 * Netflix API Gateway. 수십억 요청 처리.
+![](https://www.nginx.com/wp-content/uploads/2015/06/Graph-09.png)
 
 ## Benefits and Drawbacks of an API Gateway
 ### Benefits
@@ -100,6 +110,7 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 
 ## Introduction
 language method call VS IPC(inter-process communication)
+![](https://www.nginx.com/wp-content/uploads/2015/07/Richardson-microservices-part3-monolith-vs-microservices.png)
 
 ## Interaction Styles
 * One-to-one – Each client request is processed by exactly one service instance.
@@ -114,6 +125,7 @@ MSA 각 서비스 컴퍼넌트들은 아래 다양한 IPC 방식의 조합을 �
 |Asynchronous|Notification, Request/async response|Publish/subscribe, Publish/async responses	
 |=======
 ex) taxi-hailing(우버) app.
+![](https://www.nginx.com/wp-content/uploads/2015/07/Richardson-microservices-part3-taxi-service-1024x609.png)
 
 ## Defining APIs
 * contract between the service and its clients.
@@ -127,6 +139,7 @@ ex) taxi-hailing(우버) app.
 * API의 대격변에 대비해서 versioning 하는게 좋음.
 
 ## Handling Partial Failure
+![](https://www.nginx.com/wp-content/uploads/2015/07/Richardson-microservices-part3-threads-blocked-1024x383.png)
 * [Netflix Hystrix](https://github.com/Netflix/Hystrix)
 * [described by Netflix](http://techblog.netflix.com/2012/02/fault-tolerance-in-high-volume.html)
 ** Network timeouts – Never block indefinitely.
@@ -136,6 +149,7 @@ ex) taxi-hailing(우버) app.
 
 ## IPC Technologies
 ### Asynchronous, Message-Based Communication
+![](https://www.nginx.com/wp-content/uploads/2015/07/Richardson-microservices-part3-pub-sub-channels-1024x639.png)
 RabbitMQ, Apache Kafka,Apache ActiveMQ, and NSQ.
 
 #### messaging advantages 
@@ -150,6 +164,7 @@ RabbitMQ, Apache Kafka,Apache ActiveMQ, and NSQ.
 
 ### Synchronous, Request/Response IPC
 #### HTTP REST
+![](https://www.nginx.com/wp-content/uploads/2015/07/Richardson-microservices-part3-rest-1024x397.png)
 [4단계의 REST 모델, maturity model for REST.](http://martinfowler.com/articles/richardsonMaturityModel.html)
 IDL tools : RAML and Swagger.
 
@@ -178,8 +193,10 @@ IDL tools : RAML and Swagger.
 원본 글 : https://www.nginx.com/blog/service-discovery-in-a-microservices-architecture/
 
 ## Why Use Service Discovery?
+![](https://www.nginx.com/wp-content/uploads/2015/10/theproblemofdiscovery-1005x1024.png)
 
 ### The Client-Side Discovery Pattern
+![](https://www.nginx.com/wp-content/uploads/2015/10/pattern_clientside-1024x967.png)
 Netflix OSS( Netflix Eureka,  Netflix Ribbon)
 
 #### benefits
@@ -189,6 +206,7 @@ client knows about the available services instances, it can make intelligent, ap
 couples the client with the service registry.  You must implement client-side service discovery logic for each programming language and framework used by your service clients.
 
 ### The Server-Side Discovery Pattern
+![](https://www.nginx.com/wp-content/uploads/2015/10/pattern_serverside-1024x631.png)
 AWS Elastic Load Balancer (ELB)
 * load balance external traffic from the Internet.
 * internal to a virtual private cloud (VPC)
@@ -213,6 +231,7 @@ Kubernetes, Marathon, and AWS do not have an explicit service registry. Instead,
 
 ## Service Registration Options
 ### The Self-Registration Pattern
+![](https://www.nginx.com/wp-content/uploads/2015/10/pattern_selfregistration-1024x893.png)
 Netflix OSS Eureka client. Spring Cloud project.(@EnableEurekaClient annotation)
 
 #### benefits
@@ -222,6 +241,7 @@ relatively simple and doesn’t require any other system components.
 couples the service instances to the service registry. You must implement the registration code in each programming language and framework used by your services.
 
 ### The Third-Party Registration Pattern
+![](https://www.nginx.com/wp-content/uploads/2015/10/pattern_thirdparties-1024x593.png)
 Registrator - etcd or Consul with docker
 NetflixOSS Prana - Netflix Eureka.
 
