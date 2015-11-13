@@ -26,3 +26,28 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 ** WSDL,SOAP vs REST
 ** ESB vs APIGATEWAY
 ** heavy vs simple, lightweight
+
+== The Benefits of Microservices
+* 분리된 각 서비스는 개발이 빠르고 유지보수 및 이해하기 쉽다.
+** decompose complexity. 알고리즘으로 치면 divide and conquor 느낌. 분리된 서비스를 연결하는 RPC or message-driven API가 중요해짐.
+* 각 서비스에 집중하는  팀 구성 가능
+** 각 팀에서 자유롭게 기술을 선택할 수 있고 mini 서비스여서 기술 변경이 쉽다.
+* CI의 현실화
+** 각 서비스가 독립적으로 배포되기 때문에 빠르다.
+* 확장
+** 서비스 별로 독립적으로 확장 가능하고, 리소스 요구사항에 최적화된 장비 선택이 가능하다.
+
+== The Drawbacks of Microservices
+은탄환은 없다.
+
+* distributed system. 
+** 서비스 호출의 복잡도. 부분실패 핸들링 처리의 어려움.
+* partitioned database architecture
+** db distributed transactions. NoSQL, messaging brokers. eventual consistency.
+* testing
+* changes that span multiple services.
+** A -> B -> C depenency.
+* deploy
+** Hailo : 160, Netflix : 600 different services, 수많은 서비스 배포하려면 service discovery, 배포 자동화 도구들 필요. ex) PaaS 서비스 이용 or 직접 구축(Mesos나 Kubernetes 이용.)
+
+
