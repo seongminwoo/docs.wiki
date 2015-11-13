@@ -51,3 +51,50 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 ** Hailo : 160, Netflix : 600 different services, 수많은 서비스 배포하려면 service discovery, 배포 자동화 도구들 필요. ex) PaaS 서비스 이용 or 직접 구축(Mesos나 Kubernetes 이용.)
 
 
+= 2. Building Microservices: Using an API Gateway
+원본 글 : https://www.nginx.com/blog/building-microservices-using-an-api-gateway/
+
+== Introduction
+클라이언트가 접근하는 endpoint가 Monolithic 구조에서는 하나였다면 MSA 구조에서는 여러개 존재한다.
+
+== Direct Client-to-Microservice Communication
+클라이언트가 접근하는 endpoint가 Monolithic 구조에서는 하나였다면 MSA 구조에서는 여러개 존재하고 아래와 같은 단점들로 인해 직접 호출하지 않는게 일반적인다.
+
+public internet, mobile network에서 많은 요청 비효율적.
+클라이언트 코드가 복잡해짐.
+microservices 에서 Thrift binary RPC, AMQP messaging protocol을 사용할 경우. 둘다 browser, 방화벽에 친화적이지 않고 내부 네트워크에서의 사용에 적합. 방확벽 밖에서는 HTTP나 WebSocket 프로토콜이 적합.
+microservices 리팩토링이 어렵다.
+
+== Using an API Gateway
+* single entry point. OOP에서 Facade 패턴과 유사.
+* 내부 시스템 아키텍쳐를 캡슐화해서 클라이언트에 적합한 API를제공.
+* request routing, composition, and protocol translation. authentication, monitoring, load balancing, caching, request shaping and management, and static response handling.
+
+cf) Netflix API Gateway. 수십억 요청 처리.
+
+== Benefits and Drawbacks of an API Gateway
+=== Benefits
+* single endpoint. simple 코드. 클라이언트와 서버사이의 round trip 횟수 감소.
+
+=== Drawbacks
+* 관리 포인트. API Gateway가 개발 병목이 될 수 있다. API 탑재 프로세스(update)가 가능하면 가벼워야 한다.
+
+== Implementing an API Gateway
+아래 디자인 이슈 고려가 필요핟.
+
+* Performance and Scalability
+** It makes sense, therefore, to build the API Gateway on a platform that supports asynchronous, non-blocking I/O. There are a variety of different technologies that can be used to implement a scalable API Gateway. On the JVM you can use one of the NIO-based frameworks such Netty, Vertx, Spring Reactor, or JBoss Undertow. One popular non-JVM option is Node.js, which is a platform built on Chrome’s JavaScript engine. Another option is to use NGINX Plus. NGINX Plus offers a mature, scalable, high-performance web server and reverse proxy that is easily deployed, configured, and programmed. NGINX Plus can manage authentication, access control, load balancing requests, caching responses, and provides application-aware health checks and monitoring.
+
+* Using a Reactive Programming Model
+** Using a reactive approach will enable you to write simple yet efficient API Gateway code.
+
+* Service Invocation
+** API Gateway will need to support a variety of communication mechanisms.  two styles of inter-process communication.  asynchronous, messaging-based mechanism. JMS or AMQP, Zeromq.  synchronous mechanism such as HTTP or Thrift.
+
+* Service Discovery
+** Application services have dynamically assigned locations. Also, the set of instances of a service changes dynamically because of autoscaling and upgrades. Consequently, the API Gateway, like any other service client in the system, needs to use the system’s service discovery mechanism: either Server-Side Discovery orClient-Side Discovery.
+
+Handling Partial Failures
+mask failures in the back-end services by returning cached or default data.  API Gateway could return cached pricing data if the pricing service is unavailable.
+
+cf)  Netflix Hystrix
