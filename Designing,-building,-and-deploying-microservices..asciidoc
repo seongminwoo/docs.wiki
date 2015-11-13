@@ -97,6 +97,7 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 
 = 3. Building Microservices: Inter-Process Communication in a Microservices Architecture
 원본 글 : https://www.nginx.com/blog/building-microservices-inter-process-communication/
+
 == Introduction
 language method call VS IPC(inter-process communication)
 
