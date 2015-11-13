@@ -55,15 +55,14 @@ packaging and deploying 개발, 테스트, 배포가 쉽다.
 원본 글 : https://www.nginx.com/blog/building-microservices-using-an-api-gateway/
 
 == Introduction
-클라이언트가 접근하는 endpoint가 Monolithic 구조에서는 하나였다면 MSA 구조에서는 여러개 존재한다.
+* 클라이언트가 접근하는 endpoint가 Monolithic 구조에서는 하나였다면 MSA 구조에서는 여러개 존재한다.
 
 == Direct Client-to-Microservice Communication
-클라이언트가 접근하는 endpoint가 Monolithic 구조에서는 하나였다면 MSA 구조에서는 여러개 존재하고 아래와 같은 단점들로 인해 직접 호출하지 않는게 일반적인다.
+클라이언트가 접근하는 endpoint가 Monolithic 구조에서는 하나였다면, MSA 구조에서는 여러개 존재하고 아래와 같은 단점들로 인해 직접 호출하지 않는게 일반적인다.
 
-public internet, mobile network에서 많은 요청 비효율적.
-클라이언트 코드가 복잡해짐.
-microservices 에서 Thrift binary RPC, AMQP messaging protocol을 사용할 경우. 둘다 browser, 방화벽에 친화적이지 않고 내부 네트워크에서의 사용에 적합. 방확벽 밖에서는 HTTP나 WebSocket 프로토콜이 적합.
-microservices 리팩토링이 어렵다.
+* public internet, mobile network에서 많은 요청은 비효율적.
+* 클라이언트 코드가 복잡해지고 리팩토링이 어려움.
+* microservices 에서 Thrift binary RPC, AMQP messaging protocol을 사용할 경우. 둘다 browser, 방화벽에 친화적이지 않고 내부 네트워크에서의 사용에 적합. 방확벽 밖에서는 HTTP나 WebSocket 프로토콜이 적합.
 
 == Using an API Gateway
 * single entry point. OOP에서 Facade 패턴과 유사.
@@ -94,7 +93,7 @@ cf) Netflix API Gateway. 수십억 요청 처리.
 * Service Discovery
 ** Application services have dynamically assigned locations. Also, the set of instances of a service changes dynamically because of autoscaling and upgrades. Consequently, the API Gateway, like any other service client in the system, needs to use the system’s service discovery mechanism: either Server-Side Discovery orClient-Side Discovery.
 
-Handling Partial Failures
-mask failures in the back-end services by returning cached or default data.  API Gateway could return cached pricing data if the pricing service is unavailable.
+* Handling Partial Failures
+** mask failures in the back-end services by returning cached or default data.  API Gateway could return cached pricing data if the pricing service is unavailable.
 
 cf)  Netflix Hystrix
