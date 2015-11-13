@@ -4,6 +4,7 @@ http://microservices.io/[Chris Richardson]이 포스팅하고 있는(총 7개 �
 
 = 1. Introduction to Microservices
 원본 글 : https://www.nginx.com/blog/introduction-to-microservices/
+image::https://www.nginx.com/wp-content/uploads/2015/10/theproblemofdiscovery-1005x1024.png[test]
 
 == Building Monolithic Applications
 packaging and deploying 개발, 테스트, 배포가 쉽다.
