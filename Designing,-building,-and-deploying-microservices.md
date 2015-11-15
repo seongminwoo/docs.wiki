@@ -49,9 +49,9 @@ ex) Uber같은 taxi-haling app. [hexagonal architecture](http://www.infoq.com/ne
 은탄환은 없다.
 
 * distributed system. 
- * 서비스 호출의 복잡도. 부분실패 핸들링 처리의 어려움.
+ * messaging or RPC. 부분실패(partial failure) 처리의 어려움.
 * partitioned database architecture
- * db distributed transactions. NoSQL, messaging brokers. eventual consistency.
+ * db 분산 트랜잭션 처리가 일상. NoSQL, messaging brokers에서는 strong consistency 만족시키기 어려움. eventual consistency.
 * 테스트
 * 한 서비스의 변경이 여러 서비스에 영향을 줌.
  * A -> B -> C depenency.
