@@ -160,7 +160,7 @@ RabbitMQ, Apache Kafka,Apache ActiveMQ, and NSQ.
 * Decouples the client from the service – The client is completely unaware of the service instances.
 * Message buffering – a message broker queues up the messages written to a channel until they can be processed by the consumer.
 * Flexible client-service interactions – Messaging supports all of the interaction styles described earlier.
-* Explicit inter-process communication.
+* Explicit inter-process communication. vs RPC
 
 #### messaging downsides
 * Additional operational complexity.
