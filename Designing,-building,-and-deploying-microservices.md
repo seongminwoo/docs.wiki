@@ -8,7 +8,7 @@
 ## Building Monolithic Applications
 ex) Uber같은 taxi-haling app. [hexagonal architecture](http://www.infoq.com/news/2014/10/exploring-hexagonal-architecture)
 ![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-01-e1431978090737.png)
-packaging and deploying 개발, 테스트, 배포가 쉽다.
+단일체(monolith)이기 때문에 개발, 테스트, 패키징, 배포가 용이하다.
 
 ## Marching Towards Monolithic Hell
 애플리케이션이 거대해질 경우 아래의 문제가 발생한다.
