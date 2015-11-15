@@ -6,8 +6,9 @@
 원본 글 : https://www.nginx.com/blog/introduction-to-microservices/
 
 ## Building Monolithic Applications
-packaging and deploying 개발, 테스트, 배포가 쉽다.
+ex) Uber같은 taxi-haling app. [hexagonal architecture](http://www.infoq.com/news/2014/10/exploring-hexagonal-architecture)
 ![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-01-e1431978090737.png)
+packaging and deploying 개발, 테스트, 배포가 쉽다.
 
 ## Marching Towards Monolithic Hell
 애플리케이션이 거대해질 경우 아래의 문제가 발생한다.
