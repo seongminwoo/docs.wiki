@@ -84,24 +84,25 @@ MSA 구조에서는 클라이언트가 접근하는 endpoint가 여러개 존재
 
 ## Benefits and Drawbacks of an API Gateway
 ### Benefits
-* single endpoint. simple 코드. 클라이언트와 서버사이의 round trip 횟수 감소.
+* single endpoint(수많은 내부 서버 구조를 숨김). 클라이언트와 서버사이의 round trip 횟수 감소. 클라이언트 코드가 단순해짐.
 
 ### Drawbacks
-* 관리 포인트. API Gateway가 개발 병목이 될 수 있다. API 탑재 프로세스(update)가 가능하면 가벼워야 한다.
+* 관리 포인트. API Gateway가 개발 병목이 될 수 있다. API 탑재 프로세스(update)가 가벼워야 한다.
 
 ## Implementing an API Gateway
-아래 디자인 이슈 고려가 필요하다.
+API Gateway 구현시 아래 디자인 이슈를 고려 해야한다.
 
 * Performance and Scalability
- * 성능을 위해 API Gateway는 비동기, 논블로킹 I/O를 지원하는 플랫폼으로 개발 필요. ex) JAVA : Netty, Vertx, Spring Reactor, or JBoss Undertow, Node.js, NGINX
+ * 성능을 위해 API Gateway는 비동기, 논블로킹 I/O를 지원하는 플랫폼으로 개발 필요. ex) Netty, Vertx, Spring Reactor, or JBoss Undertow, Node.js, NGINX
+
 * Using a Reactive Programming Model
  * simple yet efficient API Gateway code.
 
 * Service Invocation
- * 다양한 통신 메커니즘 제공. ex) asynchronous, messaging-based mechanism. JMS or AMQP, Zeromq. synchronous mechanism such as HTTP or Thrift.
+ * microservice가 사용하는 다양한 통신 메커니즘 지원 필요. ex) asynchronous, messaging-based mechanism. JMS or AMQP, Zeromq. synchronous mechanism such as HTTP or Thrift.
 
 * Service Discovery
- * autoscaling and upgrades 지원으로 service가 dynamic하게 주소가 바뀌는 환경에서 필수. Server-Side Discovery or Client-Side Discovery.
+ * autoscaling and upgrades에 따른 service 주소가 dynamic하게 바뀌는 환경에서는 필수. Server-Side Discovery or Client-Side Discovery.
 
 * Handling Partial Failures
  * 백엔드 서비스가 실패 하더라도 (잘 바뀌지 않는 데이터라면)캐시 데이터 or 디폴트 데이터로 실패 처리 가능. cf) Netflix Hystrix
