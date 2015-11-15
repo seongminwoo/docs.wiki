@@ -65,6 +65,7 @@ ex) Uber같은 taxi-haling app. [hexagonal architecture](http://www.infoq.com/ne
 ## Introduction
 * 클라이언트가 접근하는 endpoint가 Monolithic 구조에서는 하나였다면 MSA 구조에서는 여러개 존재한다.
 ![](https://www.nginx.com/wp-content/uploads/2015/06/Amazonapp.png)
+* single REST call vs many REST call
 ![](https://www.nginx.com/wp-content/uploads/2015/06/Graph-08.png)
 
 ## Direct Client-to-Microservice Communication
