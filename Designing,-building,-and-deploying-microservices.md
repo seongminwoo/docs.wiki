@@ -69,7 +69,7 @@ ex) Uber같은 taxi-haling app. [hexagonal architecture](http://www.infoq.com/ne
 ![](https://www.nginx.com/wp-content/uploads/2015/06/Graph-08.png)
 
 ## Direct Client-to-Microservice Communication
-클라이언트가 접근하는 endpoint가 Monolithic 구조에서는 하나였다면, MSA 구조에서는 여러개 존재하고 아래와 같은 단점들로 인해 직접 호출하지 않는게 일반적인다.
+MSA 구조에서는 클라이언트가 접근하는 endpoint가 여러개 존재하고 아래와 같은 단점들로 인해 직접 호출하지 않는게 일반적인다.
 
 * public internet, mobile network에서 많은 요청은 비효율적.
 * 클라이언트 코드가 복잡해지고 리팩토링이 어려움.
