@@ -27,7 +27,7 @@ ex) Uber같은 taxi-haling app. [hexagonal architecture](http://www.infoq.com/ne
 * MSA 패턴은 Sacle Cube에서 Y축, 즉 different things를 분리해서 scale을 높이는 개념.
 ![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-05-e1431978489626.png)
 
-* database의 경우 microservice간의 data 중복의 단점은 있지만 커플링은 낮추고 각 서비스에 효율적인 DB 사용이 가능해짐. ex) Driver Management 서비스는 Driver의 위치를 찾는데 효율적인 geo-queries 지원 DB 사용.
+* 각 서비스별 database 스키마의 분리. microservice간의 data 중복의 단점은 있지만, 커플링은 낮추고 각 서비스에 효율적인 DB 사용이 가능해짐. ex) Driver Management 서비스는 Driver의 위치를 찾는데 효율적인 geo-queries 지원 DB 사용.
 ![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-04-e1431978528901.png)
 
 * MSA VS SOA.
