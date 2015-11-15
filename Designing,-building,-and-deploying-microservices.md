@@ -11,7 +11,7 @@ ex) Uber같은 taxi-haling app. [hexagonal architecture](http://www.infoq.com/ne
 단일체(monolith)이기 때문에 개발, 테스트, 패키징, 배포가 용이하다.
 
 ## Marching Towards Monolithic Hell
-애플리케이션이 거대해질 경우 아래의 문제가 발생한다.
+애플리케이션이 거대해질 경우 심플한 Monolithic 구조에서는 아래의 문제가 발생한다.
 
 * 생산성 - 수천개의 jars와 수백만 라인의 코드로 이루어진 beast 애플리케이션. Monolithic Hell. 개발조직의 고통의 시작, 배포시간도 오래걸림(수십분). 시간날림. CI에 역행. 간단한 기능 추가에도 오래걸리는 배포 및 테스트로 인한 생산성 저하. agile개발과 빠른 delivery의 어려움.
 * scale - CPU-intensive한 모듈과 in-memory 모듈이 함께 사용되는 경우처럼 리소스 요구사항이 상충될 때 확장성에 제약.
