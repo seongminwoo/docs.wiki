@@ -20,8 +20,8 @@ ex) Uber같은 taxi-haling app. [hexagonal architecture](http://www.infoq.com/ne
 * hiring - 오래되고 비생산적인 기술 사용. 능력있는 인재 채용이 어려움.
 
 ## Microservices – Tackling the Complexity
-* Amazon, eBay, Netflix 등은 위 문제를 [MSA](http://microservices.io/patterns/microservices.html) 패턴을 도입해서 해결.
-* 각 microservice는 mini application.
+* Amazon, eBay, Netflix 등은 위 문제를 [MSA](http://microservices.io/patterns/microservices.html) 패턴을 도입해서 해결. 즉 monolithic 애플리케이션을 잘게 쪼개서 작은 서로 연결되는 서비스들로 구성.
+* 각 microservice는 독립적인 mini application.
 ![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-031-e1431992337817.png)
 
 * MSA 패턴은 Sacle Cube에서 Y축, 즉 different things를 분리해서 scale을 높이는 개념.
