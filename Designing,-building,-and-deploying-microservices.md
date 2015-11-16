@@ -250,6 +250,7 @@ couples the service instances to the service registry. You must implement the re
 ### The Third-Party Registration Pattern
 ![](https://www.nginx.com/wp-content/uploads/2015/10/pattern_thirdparties-1024x593.png)
 Registrator - etcd or Consul with docker
+
 NetflixOSS Prana - Netflix Eureka.
 
 #### benefits
