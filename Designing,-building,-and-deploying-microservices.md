@@ -217,7 +217,8 @@ AWS Elastic Load Balancer (ELB)
 * internal to a virtual private cloud (VPC)
 
 NGINX(with Consul, Consul Template)
-Kubernetes, Marathon proxy
+
+Kubernetes, Marathon - proxy 모듈
 
 #### benefits
 details of discovery are abstracted away from the client
