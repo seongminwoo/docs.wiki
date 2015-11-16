@@ -215,6 +215,7 @@ couples the client with the service registry.  You must implement client-side se
 AWS Elastic Load Balancer (ELB)
 * load balance external traffic from the Internet.
 * internal to a virtual private cloud (VPC)
+
 NGINX(with Consul, Consul Template)
 Kubernetes, Marathon proxy
 
