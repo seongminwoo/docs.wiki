@@ -197,6 +197,7 @@ IDL tools : RAML and Swagger.
 원본 글 : https://www.nginx.com/blog/service-discovery-in-a-microservices-architecture/
 
 ## Why Use Service Discovery?
+cloud-based microservices application - changes dynamically because of auto-scaling, failures, and upgrades.
 ![](https://www.nginx.com/wp-content/uploads/2015/10/theproblemofdiscovery-1005x1024.png)
 
 ### The Client-Side Discovery Pattern
