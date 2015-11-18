@@ -50,7 +50,7 @@ ex) Uber같은 taxi-haling app. [hexagonal architecture](http://www.infoq.com/ne
 은탄환은 없다.
 
 * distributed system. 
- * messaging or RPC. 부분실패(partial failure) 처리의 어려움.
+ * messaging or RPC. 부분실패(partial failure) 처리의 어려움, 롤백하기가 쉽지 않다.
 * partitioned database architecture
  * db 분산 트랜잭션 처리가 일상. NoSQL, messaging brokers에서는 strong consistency 만족시키기 어려움. eventual consistency.
 * 테스트
