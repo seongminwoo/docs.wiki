@@ -38,10 +38,11 @@ ex) Uber같은 taxi-haling app. [hexagonal architecture](http://www.infoq.com/ne
 ## The Benefits of Microservices
 * 분리된 각 서비스는 개발이 빠르고 유지보수 및 이해하기 쉽다.
  * decompose complexity. 알고리즘으로 치면 divide and conquor 느낌. 분리된 서비스를 연결하는 RPC or message-driven API가 중요해짐.
-* 각 서비스에 집중하는  팀 구성 가능
+* 각 서비스에 집중하는 팀 구성 가능
  * 각 팀에서 자유롭게 기술을 선택할 수 있고 mini 서비스여서 기술 변경이 쉽다.
-* CI의 현실화
- * 각 서비스가 독립적으로 테스트, 배포되기 때문에 빠르다.
+ * 요구사항을 구현하기위해 최적화된 언어와 아키텍처의 선택이 가능해진다.
+* CI의 현실화, 고속개발.
+ * 각 서비스가 독립적으로 테스트, 배포되기 때문에 빠르고 좋은 품질 유지 가능.
 * 확장
  * 서비스 별로 독립적으로 확장 가능하고, 리소스 요구사항에 최적화된 장비 선택이 가능하다.
 
