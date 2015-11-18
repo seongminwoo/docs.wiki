@@ -61,9 +61,6 @@ ex) Uber같은 taxi-haling app. [hexagonal architecture](http://www.infoq.com/ne
 * 팀간의 의사소통 어려움
 * 메모리 소비 증가. NxM services runs in its own JVM. own VM.
 
-## challenge
-http://microservices.io/patterns/microservices.html
-
 # 2. Building Microservices: Using an API Gateway
 원본 글 : https://www.nginx.com/blog/building-microservices-using-an-api-gateway/
 
