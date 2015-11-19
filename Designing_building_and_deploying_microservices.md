@@ -6,7 +6,7 @@
 원본 글 : https://www.nginx.com/blog/introduction-to-microservices/
 
 ## Building Monolithic Applications
-ex) Uber같은 taxi-haling app. [hexagonal architecture](http://www.infoq.com/news/2014/10/exploring-hexagonal-architecture)
+ex) Uber같은 taxi-haling app. [hexagonal architecture](http://www.infoq.com/news/2014/10/exploring-hexagonal-architecture) = Ports and Adapters architecture.
 ![](https://www.nginx.com/wp-content/uploads/2015/05/Graph-01-e1431978090737.png)
 단일체(monolith)이기 때문에 개발, 테스트, 패키징, 배포가 용이하다.
 
