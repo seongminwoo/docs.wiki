@@ -104,6 +104,9 @@ certification-based replication system.
 * Transaction Reordering 
 
 ## CERTIFICATION-BASED REPLICATION
+optimistic execution.
+클러스터 내 모든 노드에 commit 복제시 certification test를 수행하는데 primary key 기반으로 conflicts을 체크 해서 빠른듯.
+
 http://galeracluster.com/documentation-webpages/certificationbasedreplication.html
 
 ### WHAT DB Features CERTIFICATION-BASED REPLICATION REQUIRES
