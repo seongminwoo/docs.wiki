@@ -130,6 +130,6 @@ The SNAPSHOT-ISOLATION : REPEATABLE-READ 와 SERIALIZABLE 중간
 State Snapshot Transfer, Incremental State Transfer
 
 ## 기타
-화이트페이퍼 : http://galeracluster.com/wp-content/uploads/2013/10/Minimizing-downtime-and-maximizing-elasticity-with-Galera-Cluster-for-MySQL.pdf
-github : https://github.com/codership/galera
-용어 : http://galeracluster.com/documentation-webpages/glossary.html
+* 화이트페이퍼 : http://galeracluster.com/wp-content/uploads/2013/10/Minimizing-downtime-and-maximizing-elasticity-with-Galera-Cluster-for-MySQL.pdf
+* github : https://github.com/codership/galera
+* 용어 : http://galeracluster.com/documentation-webpages/glossary.html
