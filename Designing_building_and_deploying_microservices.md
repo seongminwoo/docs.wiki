@@ -268,8 +268,8 @@ it is yet another highly available system component that you need to set up and 
 원본 글 : https://www.nginx.com/blog/deploying-microservices/
 
 ## Motivations
-A microservices application consists of tens or even hundreds of services. Also, each service instance must be provided with the appropriate CPU, memory, and I/O resources. What is even more challenging is that despite this complexity, deploying services must be fast, reliable and cost-effective.
-
+microservices 애플리케이션은 10, 100여개의 서비스들로 구성된다.
+각 서비스는 적절한 CPU, memory, I/O 리소스를 제공받아야 하고 배포는 빠르고 안정적 효율적이어야한다.
 
 ## Multiple Service Instances per Host Pattern
 http://microservices.io/patterns/deployment/multiple-services-per-host.html
@@ -293,7 +293,7 @@ https://aws.amazon.com/ko/ec2/
 
 ![](https://assets.wp.nginx.com/wp-content/uploads/2016/02/Richardson-microservices-part6-vm.png)
 
-This is the primary approach used by Netflix to deploy its video streaming service. Netflix packages each of its services as an EC2 AMI using Aminator. Each running service instance is an EC2 instance.
+Netfilx에서는 video streaming 서비스에 VM을 사용하는데 각 서비스를 Aminator를 사용해서 EC2 AMI(VM 이미지)로 패키지해서 EC2 인스턴스로 배포하고 있다.
 
 ##### 장점
 * 서비스마다 완벽한 isolation이 가능하다. 고정된 CPU와 메모리를 사용하고 다른 서비스에서 steal하지 않는다.
