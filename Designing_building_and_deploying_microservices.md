@@ -139,6 +139,7 @@ ex) taxi-hailing(우버) app.
 * [API-first approach](http://www.programmableweb.com/news/how-to-design-great-apis-api-first-design-and-raml/how-to/2015/07/10)
 * IPC 메커니즘에 의존. ex) HTTP : URL, request and response formats.
 
+
 ## Evolving APIs
 * [Robustness principle.](https://en.wikipedia.org/wiki/Robustness_principle)
  - 서비스는 누락된 요청 속성에 대한 기본 값을 제공하고, 클라이언트는 별도로 추가된 응답 속성을 무시한다.
@@ -154,18 +155,19 @@ ex) taxi-hailing(우버) app.
  * Circuit breaker pattern.
  * Provide fallbacks.
 
+
 ## IPC Technologies
 ### Asynchronous, Message-Based Communication
 ![](https://www.nginx.com/wp-content/uploads/2015/07/Richardson-microservices-part3-pub-sub-channels-1024x639.png)
 RabbitMQ, Apache Kafka,Apache ActiveMQ, and NSQ.
 
-#### messaging advantages 
+#### 장점
 * Decouples the client from the service – The client is completely unaware of the service instances.
 * Message buffering – a message broker queues up the messages written to a channel until they can be processed by the consumer.
 * Flexible client-service interactions – Messaging supports all of the interaction styles described earlier.
 * Explicit inter-process communication. vs RPC
 
-#### messaging downsides
+#### 단점
 * Additional operational complexity.
 * Complexity of implementing request/response-based interaction – The client uses the correlation ID to match the response with the request.
 
@@ -186,6 +188,7 @@ IDL tools : RAML and Swagger.
 * It only directly supports the request/response style of interaction. You can use HTTP for notifications but the server must always send an HTTP response.
 * Because the client and service communicate directly (without an intermediary to buffer messages), they must both be running for the duration of the exchange.
 * The client must know the location (i.e., the URL) of each service instance.
+
 
 #### Thrift
 * a framework for writing cross-language RPCclients and servers.
@@ -238,6 +241,7 @@ highly available system component that need to set up and manage.
 * Apache Zookeeper
 
 Kubernetes, Marathon, and AWS 같은 경우 별도의 service registry가 존재하지는 않고 인프라의 일부로 포함되어 있다.
+
 
 ## Service Registration Options
 ### The Self-Registration Pattern
