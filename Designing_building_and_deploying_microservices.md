@@ -263,8 +263,57 @@ services are decoupled from the service registry. You don’t need to implement 
 it is yet another highly available system component that you need to set up and manage.
 
 
+# 5. Event-Driven Data Management for Microservices
+원본 글 : https://www.nginx.com/blog/event-driven-data-management-microservices/
 
-# 4. Choosing a Microservices Deployment Strategy
+## Microservices and the Problem of Distributed Data Management
+* MSA구조에서는 각 마이크로서비스마다 datastore를 가진다. 이러한 각 datastore에 대한 접근은 API를 통해서 이루어지고 따라서 여러 마이크로서비스간의 비지니스 트랜잭션 처리가 어려워진다.
+ -  consistency across multilpe services is not easy
+ -  query across multilpe services is not easy
+
+![](https://assets.wp.nginx.com/wp-content/uploads/2015/12/Richardson-microservices-part5-separate-tables-e1449727641793.png)
+
+## Event-Driven Architecture
+![](https://assets.wp.nginx.com/wp-content/uploads/2015/12/Richardson-microservices-part5-subscribe-e1449727516992.png)
+
+장점
+여러 서비스 간에 eventaul consistency 충족시킬 수 있다.
+
+단점
+ACID transaction 사용할 때 보다 프로그래밍 모델이 복잡해진다.
+애플리케이션에서 fail 발생시 fail에 대한 보상처리를 해줘야 한다.
+isolation이  보장되지 않기 때문에 inconsistent한 데이터가 보일수 있음을 고려해야한다.
+중복 event 발생을 감지해서 무시할 수 있어야한다.
+
+https://en.wikipedia.org/wiki/Eventual_consistency
+http://queue.acm.org/detail.cfm?id=1394128
+
+## Achieving Atomicity
+### Publishing Events Using Local Transactions
+2PC(Phase Commit)가 필요없음.
+![](https://assets.wp.nginx.com/wp-content/uploads/2015/12/Richardson-microservices-part5-local-transaction-e1449727484579.png)
+
+### Mining a Database Transaction Log
+2PC(Phase Commit)가 필요없음.
+The Transaction Log Miner thread.
+![](https://assets.wp.nginx.com/wp-content/uploads/2015/12/Richardson-microservices-part5-transaction-log-e1449727434678.png)
+
+### Using Event Sourcing
+2PC(Phase Commit)가 필요없음. 심지어 DB updates 없이 오직 evnets만을 사용해서 The Transaction Log Miner thread의 단점을 제거할수 있다. 또한 RDBMS와 ORM 사용시 발생하는 패러다임불일치 문제를 피할수 있는 장점이 있다. 다만 프로그래밍 모델이 복잡해서 러닝커브가 있고 CQRS 기법 사용을 강제하는 단점이 있다.
+https://github.com/cer/event-sourcing-examples/wiki/WhyEventSourcing
+
+Rather than store the current state of an entity, the application stores a sequence of state-changing events.  The application reconstructs an entity’s current state by replaying the events. Whenever the state of a business entity changes, a new event is appended to the list of events. Since saving an event is a single operation, it is inherently atomic.
+
+![](https://assets.wp.nginx.com/wp-content/uploads/2015/12/Richardson-microservices-part5-event-sourcing-e1449711558668.png?_ga=1.162065276.1943494022.1449809930)
+
+The Event Store also behaves like the Message Broker in the architectures.
+The Event Store is the backbone of an event-driven microservices architecture.
+
+
+https://en.wikipedia.org/wiki/Object-relational_impedance_mismatch
+https://github.com/cer/event-sourcing-examples/wiki
+
+# 6. Choosing a Microservices Deployment Strategy
 원본 글 : https://www.nginx.com/blog/deploying-microservices/
 
 ## Motivations
