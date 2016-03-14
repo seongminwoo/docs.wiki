@@ -273,6 +273,7 @@ it is yet another highly available system component that you need to set up and 
 
 ![](https://assets.wp.nginx.com/wp-content/uploads/2015/12/Richardson-microservices-part5-separate-tables-e1449727641793.png)
 
+
 ## Event-Driven Architecture
 ![](https://assets.wp.nginx.com/wp-content/uploads/2015/12/Richardson-microservices-part5-subscribe-e1449727516992.png)
 
@@ -285,8 +286,8 @@ it is yet another highly available system component that you need to set up and 
 * isolation이  보장되지 않기 때문에 inconsistent한 데이터가 보일수 있음을 고려해야한다.
 * 중복 event 발생을 감지해서 무시할 수 있어야한다.
 
-https://en.wikipedia.org/wiki/Eventual_consistency
-http://queue.acm.org/detail.cfm?id=1394128
+- https://en.wikipedia.org/wiki/Eventual_consistency
+- http://queue.acm.org/detail.cfm?id=1394128
 
 ## Achieving Atomicity
 ### Publishing Events Using Local Transactions
@@ -294,22 +295,20 @@ http://queue.acm.org/detail.cfm?id=1394128
 ![](https://assets.wp.nginx.com/wp-content/uploads/2015/12/Richardson-microservices-part5-local-transaction-e1449727484579.png)
 
 ### Mining a Database Transaction Log
-2PC(Phase Commit)가 필요없음.
-The Transaction Log Miner thread.
+2PC(Phase Commit)가 필요없음. 이벤트 테이블도 필요없음. The Transaction Log Miner thread가 직접 트랜잭션로그 후킹.
 ![](https://assets.wp.nginx.com/wp-content/uploads/2015/12/Richardson-microservices-part5-transaction-log-e1449727434678.png)
 
 ### Using Event Sourcing
 2PC(Phase Commit)가 필요없음. 심지어 DB updates 없이 오직 evnets만을 사용해서 The Transaction Log Miner thread의 단점을 제거할수 있다. 또한 RDBMS와 ORM 사용시 발생하는 패러다임불일치 문제를 피할수 있는 장점이 있다. 다만 프로그래밍 모델이 복잡해서 러닝커브가 있고 CQRS 기법 사용을 강제하는 단점이 있다.
 
-https://github.com/cer/event-sourcing-examples/wiki/WhyEventSourcing
-```
-Rather than store the current state of an entity, the application stores a sequence of state-changing events.  The application reconstructs an entity’s current state by replaying the events. Whenever the state of a business entity changes, a new event is appended to the list of events. Since saving an event is a single operation, it is inherently atomic.
-```
-
 ![](https://assets.wp.nginx.com/wp-content/uploads/2015/12/Richardson-microservices-part5-event-sourcing-e1449711558668.png?_ga=1.162065276.1943494022.1449809930)
 
-https://en.wikipedia.org/wiki/Object-relational_impedance_mismatch
-https://github.com/cer/event-sourcing-examples/wiki
+- https://github.com/cer/event-sourcing-examples/wiki/WhyEventSourcing
+- https://en.wikipedia.org/wiki/Object-relational_impedance_mismatch
+- https://github.com/cer/event-sourcing-examples/wiki
+
+Rather than store the current state of an entity, the application stores a sequence of state-changing events.  The application reconstructs an entity’s current state by replaying the events. Whenever the state of a business entity changes, a new event is appended to the list of events. Since saving an event is a single operation, it is inherently atomic.
+
 
 # 6. Choosing a Microservices Deployment Strategy
 원본 글 : https://www.nginx.com/blog/deploying-microservices/
