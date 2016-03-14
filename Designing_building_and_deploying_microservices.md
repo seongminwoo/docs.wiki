@@ -135,13 +135,13 @@ ex) taxi-hailing(우버) app.
 ![](https://www.nginx.com/wp-content/uploads/2015/07/Richardson-microservices-part3-taxi-service-1024x609.png)
 
 ## Defining APIs
-* contract between the service and its clients.
+* 서비스와 클라이언트간의 계약.
 * [API-first approach](http://www.programmableweb.com/news/how-to-design-great-apis-api-first-design-and-raml/how-to/2015/07/10)
 * IPC 메커니즘에 의존. ex) HTTP : URL, request and response formats.
 
 ## Evolving APIs
 * [Robustness principle.](https://en.wikipedia.org/wiki/Robustness_principle)
- - The service provides default values for the missing request attributes and the clients ignore any extra response attributes.
+ - 서비스는 누락된 요청 속성에 대한 기본 값을 제공하고, 클라이언트는 별도로 추가된 응답 속성을 무시한다.
 * API 변경이 쉬운 IPC 메커니즘 및 메시지 포맷 사용. 
 * API의 대격변에 대비해서 versioning 하는게 좋음.
 
@@ -175,14 +175,14 @@ RabbitMQ, Apache Kafka,Apache ActiveMQ, and NSQ.
 [4단계의 REST 모델, maturity model for REST.](http://martinfowler.com/articles/richardsonMaturityModel.html)
 IDL tools : RAML and Swagger.
 
-##### benefits
+##### 장점
 * HTTP is simple and familiar.
 * You can test an HTTP API from within a browser using an extension such as Postman or from the command line using curl (assuming JSON or some other text format is used).
 * It directly supports request/response-style communication.
 * HTTP is, of course, firewall-friendly.
 * It doesn’t require an intermediate broker, which simplifies the system’s architecture.
 
-##### drawbacks
+##### 단점
 * It only directly supports the request/response style of interaction. You can use HTTP for notifications but the server must always send an HTTP response.
 * Because the client and service communicate directly (without an intermediary to buffer messages), they must both be running for the duration of the exchange.
 * The client must know the location (i.e., the URL) of each service instance.
@@ -207,10 +207,10 @@ cloud-based microservices application - changes dynamically because of auto-scal
 ![](https://www.nginx.com/wp-content/uploads/2015/10/pattern_clientside-1024x967.png)
 Netflix OSS( Netflix Eureka,  Netflix Ribbon)
 
-#### benefits
+#### 장점
 client knows about the available services instances, it can make intelligent, application-specific load-balancing decisions such as using hashing consistently.
 
-#### drawbacks
+#### 단점
 couples the client with the service registry.  You must implement client-side service discovery logic for each programming language and framework used by your service clients.
 
 ### The Server-Side Discovery Pattern
@@ -223,31 +223,31 @@ NGINX(with Consul, Consul Template)
 
 Kubernetes, Marathon - proxy 모듈
 
-#### benefits
+#### 장점
 details of discovery are abstracted away from the client
 
-#### drawbacks
-highly available system component that need to set up and manage .
+#### 단점
+highly available system component that need to set up and manage.
 
 ## The Service Registry
-a database containing the network locations of service instances.
+서비스 인스턴스의 네트워크 위치 정보를 저장하고있는 데이터베이스.
 
 * Netflix Eureka
 * etcd
 * consul
 * Apache Zookeeper
 
-Kubernetes, Marathon, and AWS do not have an explicit service registry. Instead, the service registry is just a built-in part of the infrastructure.
+Kubernetes, Marathon, and AWS 같은 경우 별도의 service registry가 존재하지는 않고 인프라의 일부로 포함되어 있다.
 
 ## Service Registration Options
 ### The Self-Registration Pattern
 ![](https://www.nginx.com/wp-content/uploads/2015/10/pattern_selfregistration-1024x893.png)
 Netflix OSS Eureka client. Spring Cloud project.(@EnableEurekaClient annotation)
 
-#### benefits
+#### 장점
 relatively simple and doesn’t require any other system components.
 
-#### drawbacks
+#### 단점
 couples the service instances to the service registry. You must implement the registration code in each programming language and framework used by your services.
 
 ### The Third-Party Registration Pattern
@@ -256,10 +256,10 @@ Registrator - etcd or Consul with docker
 
 NetflixOSS Prana - Netflix Eureka.
 
-#### benefits
+#### 장점
 services are decoupled from the service registry. You don’t need to implement service-registration logic for each programming language and framework used by your developers.
 
-#### drawback
+#### 단점
 it is yet another highly available system component that you need to set up and manage.
 
 
@@ -306,8 +306,6 @@ it is yet another highly available system component that you need to set up and 
 - https://github.com/cer/event-sourcing-examples/wiki/WhyEventSourcing
 - https://en.wikipedia.org/wiki/Object-relational_impedance_mismatch
 - https://github.com/cer/event-sourcing-examples/wiki
-
-Rather than store the current state of an entity, the application stores a sequence of state-changing events.  The application reconstructs an entity’s current state by replaying the events. Whenever the state of a business entity changes, a new event is appended to the list of events. Since saving an event is a single operation, it is inherently atomic.
 
 
 # 6. Choosing a Microservices Deployment Strategy
