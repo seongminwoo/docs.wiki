@@ -261,3 +261,48 @@ services are decoupled from the service registry. You don’t need to implement 
 
 #### drawback
 it is yet another highly available system component that you need to set up and manage.
+
+
+# 4. Choosing a Microservices Deployment Strategy
+원본 글 : https://www.nginx.com/blog/deploying-microservices/
+
+## Motivations
+A microservices application consists of tens or even hundreds of services. Also, each service instance must be provided with the appropriate CPU, memory, and I/O resources. What is even more challenging is that despite this complexity, deploying services must be fast, reliable and cost-effective.
+
+## Multiple Service Instances per Host Pattern
+http://microservices.io/patterns/deployment/multiple-services-per-host.html
+
+![](https://assets.wp.nginx.com/wp-content/uploads/2016/02/Richardson-microservices-part6-host.png)
+##### 장점
+* 자원 사용이 효율적이다.
+* 상대적으로 배포 속도가 빠르다. 서비스 시작속도도 빠르다.
+
+##### 단점
+* 서비스 인스턴스가 동일한 프로세스에서 실행 될 경우 isolation(리소스 제한) 하기가 어렵다. cpu나 메모리를 한 서비스 인스턴스가 모두 사용하게되는 문제가 가능하다.
+* 운영팀(operations team)이 deploy하는 서비스들의 detail(언어, 프레임워크)을 잘 알아야 되고 이러한 복잡도가 배포 장애로 이어지는 위험요소가 존재한다.
+
+## Service Instance per Host Pattern
+http://microservices.io/patterns/deployment/service-per-vm.html
+https://aws.amazon.com/ko/ec2/
+
+![](https://assets.wp.nginx.com/wp-content/uploads/2016/02/Richardson-microservices-part6-vm.png)
+
+This is the primary approach used by Netflix to deploy its video streaming service. Netflix packages each of its services as an EC2 AMI using Aminator. Each running service instance is an EC2 instance.
+
+##### 장점
+* 서비스마다 완벽한 isolation이 가능하다. 고정된 CPU와 메모리를 사용하고 다른 서비스에서 steal 하지 않는다.
+* 성숙한 클라우드 인프라의 다양한 기능들 활용이 가능하다. ex) AWS load balancing and autoscaling.
+* 서비스 구현 기술과 관계없이 VM으로 캡슐화(black box) 가능하다. 이는 VM 관리 API로 단순화 추상화되서 쉽고 안정적인 배포를 가능케한다.
+
+##### 단점
+* 자원 사용이 비효율적이다. VM에 할당된 자원이 낭비된다.
+* 보통 public IaaS들은 VM을 사용중이던 아니던 VM 당 과금 한다.
+http://techblog.netflix.com/2013/11/scryer-netflixs-predictive-auto-scaling.html
+* VM은 보통 이미지를 빌드하는데 오래걸리고 시작하는데도 오래걸린다. 단 Boxfuse 같이 lightweight VM을 통한 해법이 존재한다.
+* VM 관리가 어렵다.
+
+### Service Instance per Virtual Machine Pattern
+
+### Service Instance per Container Pattern
+
+## Serverless Deployment
